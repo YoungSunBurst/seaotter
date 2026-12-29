@@ -1,0 +1,225 @@
+keys,en,es,ja,zh
+함께 하기,Play together,Jugar juntos,みんなで泳ぐ,一起玩
+혼자 하기,Play alone,Jugar a solas,ひとりで泳ぐ,独自玩
+설정,Settings,Ajustes,設定,设置
+새 공지,News,Avisos,お知らせ,新公告
+어떻게 헤엄칠까요?,How do you want to swim?,¿Cómo quieres nadar?,どうやって泳ぎますか？,想怎么游？
+야생 해달들과 조용히 떠다녀요,Drift quietly among wild otters,Flota en calma entre nutrias salvajes,野生のラッコたちと静かに漂います,和野生海獭一起静静漂浮
+지금 있는 곳에서 다른 사람들과 같은 바다를 헤엄쳐요,Stay where you are and share the sea with others,Quédate donde estás y comparte el mar con los demás,今いる場所のまま、みんなと同じ海を泳ぎます,留在原地，和大家共享同一片大海
+바다를 찾고 있어요…,Looking for the sea…,Buscando el mar…,海を探しています…,正在寻找大海…
+그만두기,Cancel,Cancelar,やめる,取消
+연결하는 중…,Connecting…,Conectando…,接続中…,连接中…
+다시 연결하는 중…,Reconnecting…,Reconectando…,再接続中…,重新连接中…
+함께 %d명,%d together,%d juntos,%d人で遊泳中,%d 人同游
+바다에 혼자 있어요,Alone in the sea,A solas en el mar,海にひとりです,海里只有你
+지금 %d명이 함께 있어요,%d otters are here together,Ahora hay %d nutrias juntas,今、%d人が一緒にいます,现在有 %d 人在一起
+지금은 바다에 혼자 있어요,You are alone in the sea right now,Ahora mismo no hay nadie más en el mar,今は海にひとりです,现在海里只有你一个
+계속 헤엄치기,Keep swimming,Seguir nadando,泳ぎつづける,继续游
+혼자 하기로 바꾸기,Switch to playing alone,Cambiar a jugar a solas,ひとりで泳ぐに切り替える,改为独自玩
+"지금은 서버 점검 중이에요.
+다시 열리면 저절로 이어져요.","The server is under maintenance.
+You will be reconnected when it is back.","El servidor está en mantenimiento.
+Te reconectarás en cuanto vuelva.","ただいまサーバーのメンテナンス中です。
+再開したら自動でつながります。","服务器正在维护。
+恢复后会自动重新连接。"
+지금은 서버 점검 중이에요. 잠시 뒤에 다시 해주세요.,The server is under maintenance. Please try again later.,El servidor está en mantenimiento. Inténtalo más tarde.,ただいまサーバーのメンテナンス中です。しばらくしてからもう一度お試しください。,服务器正在维护，请稍后再试。
+인터넷에 연결되어 있지 않아요. 연결을 확인해 주세요.,You are offline. Please check your connection.,No hay conexión a internet. Comprueba tu conexión.,インターネットに接続されていません。接続を確認してください。,没有网络连接，请检查网络。
+연결이 끊겼어요.,The connection was lost.,Se perdió la conexión.,接続が切れました。,连接已断开。
+새 버전이 나왔어요. 앱을 업데이트해 주세요.,There is a new version. Please update the app.,Hay una versión nueva. Actualiza la aplicación.,新しいバージョンがあります。アプリを更新してください。,有新版本了，请更新应用。
+바다가 가득 찼어요. 잠시 뒤에 다시 해주세요.,The sea is full. Please try again later.,El mar está lleno. Inténtalo más tarde.,海がいっぱいです。しばらくしてからもう一度お試しください。,大海已满，请稍后再试。
+어디서 시작할까요?,Where do you want to begin?,¿Dónde quieres empezar?,どこから始めますか？,从哪里开始？
+지도를 눌러 고르세요. 육지를 누르면 가까운 바닷가로 가요,Tap the map. Tapping land takes you to the nearest coast,"Toca el mapa. Si tocas tierra, irás a la costa más cercana",地図をタップして選んでください。陸地なら近くの海岸になります,点按地图选择。点到陆地会去最近的海岸
+육지라서 가장 가까운 바닷가로 옮겼어요,"That was land, so this is the nearest coast","Eso era tierra, así que esta es la costa más cercana",陸地だったので、いちばん近い海岸にしました,那里是陆地，已移到最近的海岸
+여기서 시작해요,You will begin here,Empezarás aquí,ここから始めます,从这里开始
+아무 데나,Anywhere,Donde sea,おまかせ,随便哪里
+여기서 시작하기,Begin here,Empezar aquí,ここから始める,从这里开始
+공지사항,Announcement,Aviso,お知らせ,公告
+새 공지 %d개,%d new announcements,%d avisos nuevos,新しいお知らせ %d件,%d 条新公告
+확인했어요,Got it,Entendido,確認しました,知道了
+%d년 %d월 %d일,%d-%02d-%02d,%d-%02d-%02d,%d年%d月%d日,%d年%d月%d日
+해달의 모습과 위치는 저절로 저장돼요,Your otter and its place are saved automatically,Tu nutria y su lugar se guardan solos,ラッコの姿と場所は自動で保存されます,海獭的样子和位置会自动保存
+언어,Language,Idioma,言語,语言
+성능,Performance,Rendimiento,パフォーマンス,性能
+초기화,Reset,Restablecer,リセット,重置
+닫기,Close,Cerrar,閉じる,关闭
+뒤로,Back,Volver,戻る,返回
+정말 초기화할까요?,Really start over?,¿Seguro que quieres empezar de nuevo?,本当にリセットしますか？,确定要重置吗？
+"지금의 해달 모습과 위치, 이름이 지워져요.
+처음부터 다시 고르고, 새 이름을 받아요.","Your otter's look, place and name will be erased.
+You will choose again and get a new name.","Se borrarán el aspecto, el lugar y el nombre de tu nutria.
+Elegirás otra vez y recibirás un nombre nuevo.","今のラッコの姿と場所、名前が消えます。
+最初から選び直し、新しい名前をもらいます。","海獭现在的样子、位置和名字会被清除，
+需要重新选择，并获得新名字。"
+그대로 두기,Keep it,Dejarlo como está,このままにする,保持不变
+초기화하기,Start over,Empezar de nuevo,リセットする,重置
+추천,Suggested,Recomendado,おすすめ,推荐
+가볍게,Light,Ligero,軽い,流畅
+곱게,Beautiful,Bonito,きれい,精美
+해상도,Resolution,Resolución,解像度,分辨率
+그림자,Shadows,Sombras,影,阴影
+털,Fur,Pelaje,毛並み,毛发
+바다 물결,Waves,Olas,波の細かさ,海浪细节
+가장자리 다듬기,Smooth edges,Bordes suaves,輪郭の滑らかさ,边缘平滑
+초당 화면 수,Frames per second,Imágenes/s,フレームレート,帧率
+자동,Auto,Auto,自動,自动
+끄기,Off,No,オフ,关
+낮음,Low,Bajo,低,低
+보통,Medium,Medio,中,中
+높음,High,Alto,高,高
+최대,Max,Máx.,最大,最高
+내 해달 꾸미기,Dress up your otter,Viste a tu nutria,ラッコの見た目,装扮你的海獭
+몸,Body,Cuerpo,体,身体
+얼굴,Face,Cara,顔,脸
+눈과 코,Eyes & nose,Ojos y nariz,目と鼻,眼睛和鼻子
+처음 모습으로,Back to plain,Aspecto inicial,最初の姿に戻す,恢复原样
+다 됐어요,Done,Listo,できました,完成
+털 길이,Fur length,Largo pelo,毛の長さ,毛长
+몸통 크기,Body size,Cuerpo,体の大きさ,身体大小
+꼬리 크기,Tail size,Cola,しっぽ,尾巴大小
+얼굴 크기,Face size,Cara,顔の大きさ,脸部大小
+눈 크기,Eye size,Ojos,目の大きさ,眼睛大小
+귀 크기,Ear size,Orejas,耳の大きさ,耳朵大小
+코 크기,Nose size,Nariz,鼻の大きさ,鼻子大小
+코수염 길이,Length,Largo,ひげの長さ,胡须长度
+몸 털,Body fur,Pelo cuerpo,体の毛,身体毛色
+얼굴 털,Face fur,Pelo cara,顔の毛,脸部毛色
+손발 털,Paw fur,Pelo patas,手足の毛,手脚毛色
+눈,Eyes,Ojos,目,眼睛
+코,Nose,Nariz,鼻,鼻子
+현재 위치 · %s,You are here · %s,Estás aquí · %s,現在地 · %s,当前位置 · %s
+탭:,Tap:,Toca:,タップ：,点按：
+M: 지도,M:,M:,M：地図を,M：地图
+작게,shrink,reducir,小さく,缩小
+크게,enlarge,ampliar,大きく,放大
+해류: 잔잔함,Current: calm,Corriente: en calma,海流：おだやか,洋流：平静
+해류: %s으로 %.2f m/s,"Current: %s, %.2f m/s","Corriente: %s, %.2f m/s",海流：%sへ %.2f m/s,洋流：向%s %.2f m/s
+북쪽,north,norte,北,北
+북동쪽,northeast,noreste,北東,东北
+동쪽,east,este,東,东
+남동쪽,southeast,sureste,南東,东南
+남쪽,south,sur,南,南
+남서쪽,southwest,suroeste,南西,西南
+서쪽,west,oeste,西,西
+북서쪽,northwest,noroeste,北西,西北
+독도 앞바다,Off Dokdo,Frente a Dokdo,独島の沖,独岛近海
+남극해,Southern Ocean,Océano Antártico,南極海,南冰洋
+북극해,Arctic Ocean,Océano Ártico,北極海,北冰洋
+태평양,Pacific Ocean,Océano Pacífico,太平洋,太平洋
+인도양,Indian Ocean,Océano Índico,インド洋,印度洋
+대서양,Atlantic Ocean,Océano Atlántico,大西洋,大西洋
+빨리,Fast,Rápido,はやく,加速
+잠수,Dive,Bucear,もぐる,潜水
+손잡기,Hold paws,Dar pata,手をつなぐ,牵手
+손잡기!,Hold paws!,¡Dar pata!,手をつなぐ！,牵手！
+손 놓기,Let go,Soltar,手をはなす,松手
+그만,Stop,Parar,やめる,停止
+E: 손 놓기,E: Let go,E: Soltar,E：手をはなす,E：松手
+E: 그만두기,E: Cancel,E: Cancelar,E：やめる,E：取消
+E: 그만 부르기,E: Stop calling,E: Dejar de llamar,E：呼ぶのをやめる,E：不叫了
+E: 손잡기,E: Hold paws,E: Dar la pata,E：手をつなぐ,E：牵手
+E: 근처 해달과 손잡기,E: Hold paws with an otter nearby,E: Dar la pata a una nutria cercana,E：近くのラッコと手をつなぐ,E：和附近的海獭牵手
+E: 옆의 해달에게 손 내밀기,E: Offer a paw to the otter beside you,E: Ofrecer la pata a la nutria de al lado,E：となりのラッコに手をのばす,E：向旁边的海獭伸手
+해달이 다가오고 있어요…,An otter is coming over…,Una nutria se acerca…,ラッコが近づいてきます…,海獭正在靠近…
+해달에게 다가가고 있어요…,Swimming over to the otter…,Nadando hacia la nutria…,ラッコに近づいています…,正在靠近海獭…
+손을 내밀었어요. 대답을 기다려요…,You offered a paw. Waiting for an answer…,Has ofrecido la pata. Esperando respuesta…,手をのばしました。返事を待っています…,你伸出了手，正在等待回应…
+옆의 해달이 손잡고 싶어 해요!,The otter beside you wants to hold paws!,¡La nutria de al lado quiere darte la pata!,となりのラッコが手をつなぎたがっています！,旁边的海獭想和你牵手！
+손잡을까요?,Hold paws?,¿Nos damos la pata?,手をつなぐ？,牵手吗？
+F: 잠수해서 조개 잡기,F: Dive for clams,F: Bucear en busca de almejas,F：もぐって貝をとる,F：潜水找贝壳
+잠수!,Dive!,¡Al agua!,もぐった！,潜水！
+바닷속에서 조개를 찾고 있어요…,Looking for clams below…,Buscando almejas bajo el mar…,海の中で貝を探しています…,正在海里找贝壳…
+작은 조개를 찾았어요!,Found a small clam!,¡Una almeja pequeña!,小さな貝を見つけた！,找到一个小贝壳！
+톡! 톡! 톡!,Tap! Tap! Tap!,¡Toc! ¡Toc! ¡Toc!,コン！コン！コン！,咚！咚！咚！
+조개가 열렸어요,The clam is open,La almeja está abierta,貝が開きました,贝壳打开了
+한입에 꿀꺽!,Gone in one bite!,¡De un bocado!,ひとくちでパクッ！,一口吃掉！
+잘 먹었습니다,That was delicious,¡Qué rica estaba!,ごちそうさまでした,吃饱啦
+조개를 못 찾았어요… ㅠㅠ,No clam this time… :(,No hubo almeja esta vez… :(,貝が見つかりませんでした…,没找到贝壳…呜呜
+커다란 조개를 찾았어요!,Found a huge clam!,¡Una almeja enorme!,大きな貝を見つけた！,找到一个大贝壳！
+쿵! 쿵! 쿵!,Bang! Bang! Bang!,¡Pum! ¡Pum! ¡Pum!,ガン！ガン！ガン！,砰！砰！砰！
+큰 조개가 열렸어요,The huge clam is open,La almeja enorme está abierta,大きな貝が開きました,大贝壳打开了
+냠냠…,Munch munch…,"Ñam, ñam…",もぐもぐ…,嚼嚼…
+어라…? 빈손이에요,Huh…? Nothing there,¿Eh…? No hay nada,あれ…？からっぽです,咦…？两手空空
+"W/S, ↑/↓: 앞뒤로    A/D, ←/→: 회전    Shift: 빨리    드래그: 둘러보기    M: 해류 지도","W/S, ↑/↓: swim    A/D, ←/→: turn    Shift: fast    Drag: look around    M: currents map","W/S, ↑/↓: nadar    A/D, ←/→: girar    Shift: rápido    Arrastrar: mirar    M: mapa de corrientes","W/S, ↑/↓：前後    A/D, ←/→：回転    Shift：はやく    ドラッグ：見まわす    M：海流の地図","W/S, ↑/↓：前后    A/D, ←/→：转向    Shift：加速    拖动：环顾    M：洋流地图"
+화면을 밀어 둘러보기    두 손가락으로 확대,Swipe to look around    Pinch to zoom,Desliza para mirar alrededor    Pellizca para ampliar,スワイプで見まわす    ピンチで拡大,滑动环顾    双指缩放
+해안에 거의 다 왔어요. 여기서 더 가까이 갈 수는 없어요.,You are almost at the coast. You cannot get any closer.,Ya casi estás en la costa. No puedes acercarte más.,もうすぐ海岸です。これ以上は近づけません。,快到海岸了，不能再靠近了。
+날씨 정보: Open-Meteo.com,Weather data by Open-Meteo.com,Datos del tiempo: Open-Meteo.com,天気データ：Open-Meteo.com,天气数据：Open-Meteo.com
+소리,Sound,Sonido,サウンド,声音
+털 숱,Thickness,Densidad,毛の量,毛量
+털 결,Fur style,Estilo,毛の流れ,毛型
+기본,Plain,Normal,ふつう,普通
+빗질,Sleek,Liso,とかした,顺滑
+부스스,Fluffy,Mullido,ふわふわ,蓬松
+뾰족,Spiky,De punta,ツンツン,尖尖
+전체,All,Todo,全体,全部
+효과음,Effects,Efectos,効果音,音效
+배경 소리,Background,Fondo,環境音,背景音
+수염,Whiskers,Bigotes,ひげ,胡须
+코수염 방향,Direction,Dirección,ひげの向き,胡须方向
+코수염 색,Colour,Color,ひげの色,胡须颜色
+배부름,Full,Saciedad,おなか,饱腹
+배고파요,Hungry,Hambre,おなかすいた,饿了
+배고픈,Hungry,hambrienta,はらぺこ,饿肚子的
+귀여운,Cute,linda,かわいい,可爱的
+깜찍한,Adorable,adorable,キュートな,俏皮的
+졸린,Sleepy,dormilona,ねむい,困困的
+동글동글한,Round,redondita,まんまる,圆滚滚的
+수줍은,Shy,tímida,はずかしがりの,害羞的
+용감한,Brave,valiente,ゆうかんな,勇敢的
+느긋한,Easygoing,tranquila,のんびり,悠闲的
+부지런한,Hardworking,trabajadora,はたらきものの,勤劳的
+다정한,Kind,cariñosa,やさしい,温柔的
+반짝이는,Sparkly,brillante,きらきら,闪亮的
+포근한,Cozy,acogedora,ぽかぽか,暖乎乎的
+씩씩한,Plucky,animosa,げんきな,活力满满的
+장난스러운,Playful,juguetona,いたずらな,调皮的
+호기심 많은,Curious,curiosa,好奇心旺盛な,好奇的
+행복한,Happy,feliz,しあわせな,幸福的
+신난,Excited,emocionada,わくわく,兴奋的
+조용한,Quiet,callada,しずかな,安静的
+똑똑한,Clever,lista,かしこい,聪明的
+수다스러운,Chatty,parlanchina,おしゃべりな,爱聊天的
+복슬복슬한,Fluffy,peludita,もふもふ,毛茸茸的
+말랑말랑한,Squishy,blandita,ぷにぷに,软乎乎的
+날쌘,Swift,veloz,すばやい,敏捷的
+꿈꾸는,Dreamy,soñadora,ゆめみる,爱做梦的
+노래하는,Singing,cantarina,うたう,爱唱歌的
+춤추는,Dancing,bailarina,おどる,爱跳舞的
+물장구치는,Splashy,chapoteadora,ぱしゃぱしゃ,爱玩水的
+해맑은,Sunny,risueña,むじゃきな,天真的
+상냥한,Friendly,amable,人なつっこい,友善的
+엉뚱한,Quirky,ocurrente,とぼけた,古灵精怪的
+든든한,Trusty,confiable,たのもしい,可靠的
+차분한,Calm,serena,おだやかな,沉稳的
+통통한,Chubby,gordita,ぽっちゃり,胖嘟嘟的
+작은,Little,pequeña,ちいさな,小小的
+커다란,Big,grande,おおきな,大大的
+먹성 좋은,Foodie,glotona,くいしんぼうの,贪吃的
+명랑한,Merry,alegre,ほがらかな,欢快的
+따뜻한,Warm,cálida,あったかい,温暖的
+깔끔한,Tidy,pulcra,きれいずきな,爱干净的
+부드러운,Soft,suave,やわらかい,柔软的
+꼼꼼한,Careful,cuidadosa,ていねいな,细心的
+의젓한,Dignified,digna,りっぱな,懂事的
+웃는,Smiling,sonriente,ほほえむ,微笑的
+멋진,Cool,genial,かっこいい,帅气的
+튼튼한,Strong,fuerte,じょうぶな,结实的
+사랑스러운,Lovely,encantadora,あいらしい,惹人爱的
+자유로운,Free,libre,じゆうな,自由的
+신비로운,Mysterious,misteriosa,ふしぎな,神秘的
+{word} 해달 {number},{word} Otter {number},Nutria {word} {number},{word}ラッコ {number},{word}海獭 {number}
+손잡은 친구,Paw friends,Amigas de patita,手をつないだ友だち,牵手好友
+일간,Day,Día,日間,日榜
+주간,Week,Semana,週間,周榜
+나,Me,Yo,わたし,我
+{rank}위,#{rank},#{rank},{rank}位,第{rank}名
+아직 손잡은 해달이 없어요,No one has held paws yet,Nadie se ha dado la patita todavía,まだだれも手をつないでいません,还没有人牵过手
+손을 잡으면 순위에 올라요,Hold paws to get on the board,Date la patita con alguien para entrar,手をつなぐとランキングにのります,牵手就能上榜
+R: 미역 감고 쉬기,R: Wrap up in kelp and rest,R: Envolverse en algas y descansar,R: 海藻を巻いて休む,R: 缠上海带休息
+미역을 찾으러 잠수!,Diving for kelp!,¡A bucear por algas!,海藻をとりに潜水！,潜水去找海带！
+미역을 찾고 있어요…,Looking for kelp…,Buscando algas…,海藻をさがしています…,正在找海带…
+미역을 가져왔어요,Got some kelp,Trajo algas,海藻を持ってきました,带回了海带
+데굴데굴… 미역을 감고 있어요,Rolling over… wrapping up in kelp,Rodando… se envuelve en algas,ころころ… 海藻を巻いています,骨碌碌… 正在缠海带
+미역을 감고 쉬는 중이에요. 물살에 떠밀리지 않아요,Resting wrapped in kelp. The current can't carry it off,Descansa envuelta en algas. La corriente no se la lleva,海藻を巻いて休んでいます。流されません,缠着海带休息中，不会被水流冲走
+미역을 풀고 있어요,Unwrapping the kelp,Se desenvuelve de las algas,海藻をほどいています,正在解开海带
+R 또는 이동: 미역 풀기,R or swim: unwrap,R o nadar: soltarse,R か移動: 海藻をほどく,R 或移动：解开海带
+미역,Kelp,Algas,海藻,海带
+풀기,Unwrap,Soltar,ほどく,解开

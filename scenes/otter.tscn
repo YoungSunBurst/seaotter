@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/otter.gd" id="1_otter"]
+[ext_resource type="PackedScene" path="res://assets/models/river_otter.glb" id="2_model"]
+[ext_resource type="Script" path="res://scripts/otter_model.gd" id="3_model"]
+
+[node name="SeaOtter" type="Node3D"]
+script = ExtResource("1_otter")
+
+[node name="Model" type="Node3D" parent="."]
+script = ExtResource("3_model")
+
+[node name="Pose" type="Node3D" parent="."]
+
+[node name="RiverOtter" parent="Pose" instance=ExtResource("2_model")]

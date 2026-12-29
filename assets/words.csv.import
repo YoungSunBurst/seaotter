@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://c7xmm64donco3"
+
+[deps]
+
+files=["res://assets/words.en.translation", "res://assets/words.es.translation", "res://assets/words.ja.translation", "res://assets/words.zh.translation"]
+
+source_file="res://assets/words.csv"
+dest_files=["res://assets/words.en.translation", "res://assets/words.es.translation", "res://assets/words.ja.translation", "res://assets/words.zh.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

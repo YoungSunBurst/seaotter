@@ -1,0 +1,282 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/ocean.gd" id="2_ocean"]
+[ext_resource type="Shader" path="res://shaders/ocean.gdshader" id="3_ocean_shader"]
+[ext_resource type="PackedScene" path="res://scenes/otter.tscn" id="4_otter"]
+[ext_resource type="Script" path="res://scripts/orbit_camera.gd" id="5_camera"]
+[ext_resource type="Script" path="res://scripts/minimap.gd" id="6_minimap"]
+[ext_resource type="Script" path="res://scripts/land_skyline.gd" id="7_skyline"]
+[ext_resource type="Script" path="res://scripts/swim_hint.gd" id="8_hint"]
+[ext_resource type="Script" path="res://scripts/otter_pod.gd" id="9_pod"]
+[ext_resource type="Script" path="res://scripts/paw_prompt.gd" id="10_prompt"]
+[ext_resource type="Script" path="res://scripts/foraging.gd" id="11_foraging"]
+[ext_resource type="Script" path="res://scripts/forage_prompt.gd" id="12_forage_prompt"]
+[ext_resource type="Script" path="res://scripts/touch_controls.gd" id="13_touch"]
+[ext_resource type="Script" path="res://scripts/quality.gd" id="14_quality"]
+[ext_resource type="Script" path="res://scripts/online.gd" id="15_online"]
+[ext_resource type="Script" path="res://scripts/game_menu.gd" id="16_menu"]
+[ext_resource type="Script" path="res://scripts/otter_finder.gd" id="17_finder"]
+[ext_resource type="Script" path="res://scripts/dokdo.gd" id="18_dokdo"]
+[ext_resource type="Script" path="res://scripts/day_sky.gd" id="19_day_sky"]
+[ext_resource type="Shader" path="res://shaders/sky.gdshader" id="20_sky_shader"]
+[ext_resource type="Script" path="res://scripts/weather.gd" id="21_weather"]
+[ext_resource type="Script" path="res://scripts/ambience.gd" id="22_ambience"]
+[ext_resource type="Script" path="res://scripts/belly.gd" id="23_belly"]
+[ext_resource type="Script" path="res://scripts/friend_board.gd" id="24_board"]
+[ext_resource type="Script" path="res://scripts/kelp_wrap.gd" id="25_kelp"]
+[ext_resource type="Script" path="res://scripts/kelp_prompt.gd" id="26_kelp_prompt"]
+
+[sub_resource type="ShaderMaterial" id="SkyMat"]
+shader = ExtResource("20_sky_shader")
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+process_mode = 2
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_white = 6.0
+glow_enabled = true
+glow_intensity = 0.4
+fog_enabled = true
+fog_light_color = Color(0.68, 0.8, 0.9, 1)
+fog_density = 0.006
+fog_sky_affect = 0.0
+
+[sub_resource type="FastNoiseLite" id="NoiseA"]
+frequency = 0.03
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NormalA"]
+width = 512
+height = 512
+seamless = true
+as_normal_map = true
+bump_strength = 6.0
+noise = SubResource("NoiseA")
+
+[sub_resource type="FastNoiseLite" id="NoiseB"]
+seed = 7
+frequency = 0.05
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="NormalB"]
+width = 256
+height = 256
+seamless = true
+as_normal_map = true
+bump_strength = 4.0
+noise = SubResource("NoiseB")
+
+[sub_resource type="FastNoiseLite" id="NoiseFoam"]
+seed = 21
+frequency = 0.04
+
+[sub_resource type="NoiseTexture2D" id="FoamTex"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("NoiseFoam")
+
+[sub_resource type="ShaderMaterial" id="OceanMat"]
+shader = ExtResource("3_ocean_shader")
+shader_parameter/normal_a = SubResource("NormalA")
+shader_parameter/normal_b = SubResource("NormalB")
+shader_parameter/foam_noise = SubResource("FoamTex")
+
+[sub_resource type="PlaneMesh" id="OceanMesh"]
+size = Vector2(400, 400)
+subdivide_width = 299
+subdivide_depth = 299
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.5585, 2.618, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.2
+shadow_enabled = true
+directional_shadow_max_distance = 40.0
+
+[node name="Ocean" type="MeshInstance3D" parent="." node_paths=PackedStringArray("follow_target")]
+mesh = SubResource("OceanMesh")
+material_override = SubResource("OceanMat")
+extra_cull_margin = 4.0
+script = ExtResource("2_ocean")
+follow_target = NodePath("../SeaOtter")
+
+[node name="SeaOtter" parent="." node_paths=PackedStringArray("ocean") instance=ExtResource("4_otter")]
+ocean = NodePath("../Ocean")
+
+[node name="Foraging" type="Node3D" parent="SeaOtter"]
+script = ExtResource("11_foraging")
+
+[node name="Kelp" type="Node3D" parent="SeaOtter"]
+script = ExtResource("25_kelp")
+
+[node name="OtterPod" type="Node3D" parent="." node_paths=PackedStringArray("player", "ocean")]
+script = ExtResource("9_pod")
+player = NodePath("../SeaOtter")
+ocean = NodePath("../Ocean")
+
+[node name="LandSkyline" type="Node3D" parent="." node_paths=PackedStringArray("otter")]
+script = ExtResource("7_skyline")
+otter = NodePath("../SeaOtter")
+
+[node name="Dokdo" type="Node3D" parent="." node_paths=PackedStringArray("player", "pod")]
+script = ExtResource("18_dokdo")
+player = NodePath("../SeaOtter")
+pod = NodePath("../OtterPod")
+
+[node name="OrbitCamera" type="Camera3D" parent="." node_paths=PackedStringArray("target", "ocean", "dokdo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 4)
+fov = 60.0
+script = ExtResource("5_camera")
+target = NodePath("../SeaOtter")
+ocean = NodePath("../Ocean")
+dokdo = NodePath("../Dokdo")
+
+[node name="DaySky" type="Node" parent="." node_paths=PackedStringArray("otter", "camera", "light", "world", "skyline", "dokdo", "weather")]
+script = ExtResource("19_day_sky")
+otter = NodePath("../SeaOtter")
+camera = NodePath("../OrbitCamera")
+light = NodePath("../Sun")
+world = NodePath("../WorldEnvironment")
+skyline = NodePath("../LandSkyline")
+dokdo = NodePath("../Dokdo")
+weather = NodePath("../Weather")
+
+[node name="Weather" type="Node3D" parent="." node_paths=PackedStringArray("otter", "camera", "ocean", "online")]
+script = ExtResource("21_weather")
+otter = NodePath("../SeaOtter")
+camera = NodePath("../OrbitCamera")
+ocean = NodePath("../Ocean")
+online = NodePath("../Online")
+
+[node name="Ambience" type="Node" parent="." node_paths=PackedStringArray("otter", "camera", "weather", "dokdo")]
+script = ExtResource("22_ambience")
+otter = NodePath("../SeaOtter")
+camera = NodePath("../OrbitCamera")
+weather = NodePath("../Weather")
+dokdo = NodePath("../Dokdo")
+
+[node name="Quality" type="Node" parent="." node_paths=PackedStringArray("light", "ocean")]
+script = ExtResource("14_quality")
+light = NodePath("../Sun")
+ocean = NodePath("../Ocean")
+
+[node name="Online" type="Node3D" parent="." node_paths=PackedStringArray("player", "ocean", "pod")]
+script = ExtResource("15_online")
+player = NodePath("../SeaOtter")
+ocean = NodePath("../Ocean")
+pod = NodePath("../OtterPod")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="OtterFinder" type="Control" parent="HUD" node_paths=PackedStringArray("online")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("17_finder")
+online = NodePath("../../Online")
+
+[node name="Minimap" type="Control" parent="HUD" node_paths=PackedStringArray("otter")]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("6_minimap")
+otter = NodePath("../../SeaOtter")
+
+[node name="FriendBoard" type="PanelContainer" parent="HUD" node_paths=PackedStringArray("online", "minimap", "menu")]
+script = ExtResource("24_board")
+online = NodePath("../../Online")
+minimap = NodePath("../Minimap")
+menu = NodePath("../GameMenu")
+
+[node name="Hints" type="VBoxContainer" parent="HUD"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -16.0
+offset_bottom = -16.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Belly" type="HBoxContainer" parent="HUD/Hints" node_paths=PackedStringArray("otter", "camera")]
+layout_mode = 2
+script = ExtResource("23_belly")
+otter = NodePath("../../../SeaOtter")
+camera = NodePath("../../../OrbitCamera")
+
+[node name="ForagePrompt" type="Label" parent="HUD/Hints" node_paths=PackedStringArray("otter")]
+theme_override_colors/font_color = Color(1, 0.9, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.15, 0.6)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+layout_mode = 2
+script = ExtResource("12_forage_prompt")
+otter = NodePath("../../../SeaOtter")
+
+[node name="KelpPrompt" type="Label" parent="HUD/Hints" node_paths=PackedStringArray("otter")]
+theme_override_colors/font_color = Color(1, 0.9, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.15, 0.6)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+layout_mode = 2
+script = ExtResource("26_kelp_prompt")
+otter = NodePath("../../../SeaOtter")
+
+[node name="PawPrompt" type="Label" parent="HUD/Hints" node_paths=PackedStringArray("pod")]
+theme_override_colors/font_color = Color(1, 0.9, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.15, 0.6)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+layout_mode = 2
+script = ExtResource("10_prompt")
+pod = NodePath("../../../OtterPod")
+
+[node name="SwimHint" type="Label" parent="HUD/Hints" node_paths=PackedStringArray("otter")]
+theme_override_colors/font_color = Color(1, 1, 1, 0.85)
+theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.15, 0.6)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+layout_mode = 2
+script = ExtResource("8_hint")
+otter = NodePath("../../../SeaOtter")
+
+[node name="TouchControls" type="Control" parent="HUD" node_paths=PackedStringArray("otter", "pod", "minimap", "hints")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("13_touch")
+otter = NodePath("../../SeaOtter")
+pod = NodePath("../../OtterPod")
+minimap = NodePath("../Minimap")
+hints = NodePath("../Hints")
+
+[node name="GameMenu" type="Control" parent="HUD" node_paths=PackedStringArray("online", "camera", "quality", "hidden_at_start")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("16_menu")
+online = NodePath("../../Online")
+camera = NodePath("../../OrbitCamera")
+quality = NodePath("../../Quality")
+hidden_at_start = [NodePath("../Minimap"), NodePath("../Hints")]
