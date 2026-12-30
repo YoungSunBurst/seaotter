@@ -5,7 +5,7 @@ keys,en,es,ja,zh
 새 공지,News,Avisos,お知らせ,新公告
 어떻게 헤엄칠까요?,How do you want to swim?,¿Cómo quieres nadar?,どうやって泳ぎますか？,想怎么游？
 야생 해달들과 조용히 떠다녀요,Drift quietly among wild otters,Flota en calma entre nutrias salvajes,野生のラッコたちと静かに漂います,和野生海獭一起静静漂浮
-지금 있는 곳에서 다른 사람들과 같은 바다를 헤엄쳐요,Stay where you are and share the sea with others,Quédate donde estás y comparte el mar con los demás,今いる場所のまま、みんなと同じ海を泳ぎます,留在原地，和大家共享同一片大海
+지금 있는 곳에서 다른 사람들과 같은 바다를 헤엄쳐요,Share the sea with other players from here,Comparte el mar con otros desde aquí,今いる場所で、みんなと同じ海を泳ぎます,留在原地，和大家共享同一片大海
 바다를 찾고 있어요…,Looking for the sea…,Buscando el mar…,海を探しています…,正在寻找大海…
 그만두기,Cancel,Cancelar,やめる,取消
 연결하는 중…,Connecting…,Conectando…,接続中…,连接中…
@@ -223,3 +223,4 @@ R: 미역 감고 쉬기,R: Wrap up in kelp and rest,R: Envolverse en algas y des
 R 또는 이동: 미역 풀기,R or swim: unwrap,R o nadar: soltarse,R か移動: 海藻をほどく,R 或移动：解开海带
 미역,Kelp,Algas,海藻,海带
 풀기,Unwrap,Soltar,ほどく,解开
+지금은 서버 점검 중이에요,The server is under maintenance,El servidor está en mantenimiento,ただいまサーバーのメンテナンス中です,服务器正在维护

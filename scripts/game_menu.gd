@@ -503,8 +503,9 @@ func _on_notices_read() -> void:
 
 func _show_together_hint() -> void:
 	var away := online.notices.server == Notices.Server.DOWN and online.message == ""
-	_together_hint.text = (
-		Online.MAINTENANCE if away else "지금 있는 곳에서 다른 사람들과 같은 바다를 헤엄쳐요"
+	_set_line(
+		_together_hint,
+		"지금은 서버 점검 중이에요" if away else "지금 있는 곳에서 다른 사람들과 같은 바다를 헤엄쳐요"
 	)
 	if away:
 		_together_hint.add_theme_color_override("font_color", TROUBLE)
@@ -516,11 +517,50 @@ func _build_choice() -> void:
 	_text("어떻게 헤엄칠까요?", 22)
 	if online.message != "":
 		_text(online.message, 15).add_theme_color_override("font_color", TROUBLE)
-	_rows.add_child(make_button("혼자 하기", play_alone))
-	_text("야생 해달들과 조용히 떠다녀요", 14)
-	_rows.add_child(make_button("함께 하기", play_together))
-	_together_hint = _text("", 14)
+	_big_button("혼자 하기", "야생 해달들과 조용히 떠다녀요", play_alone)
+	_together_hint = _big_button("함께 하기", "", play_together)
 	_rows.add_child(make_button("설정", _open_settings, true))
+
+
+## A button for one way to play, a line about it written inside under the
+## name. Returns that line.
+func _big_button(title: String, about: String, action: Callable) -> Label:
+	var stack := MarginContainer.new()  # the button behind, the words on top
+	_rows.add_child(stack)
+	var button := make_button("", action)
+	stack.add_child(button)
+	var margin := MarginContainer.new()
+	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for side in ["left", "right"]:
+		margin.add_theme_constant_override("margin_" + side, roundi(14.0 * unit))
+	for side in ["top", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, roundi(10.0 * unit))
+	stack.add_child(margin)
+	var words := VBoxContainer.new()
+	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	words.add_theme_constant_override("separation", roundi(4.0 * unit))
+	margin.add_child(words)
+	_text(title, 18, words)
+	var line := _text("", 14, words)
+	line.autowrap_mode = TextServer.AUTOWRAP_OFF
+	line.clip_text = true
+	line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_set_line(line, about)
+	return line
+
+
+## Put the words on one line, made smaller if they would not fit.
+func _set_line(line: Label, words: String) -> void:
+	line.text = words
+	var room := _rows.custom_minimum_size.x - 28.0 * unit
+	var font := line.get_theme_font("font")
+	var font_size := roundi(14.0 * unit)
+	while font_size > roundi(11.0 * unit):
+		var wide := font.get_string_size(line.atr(words), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+		if wide <= room:
+			break
+		font_size -= 1
+	line.add_theme_font_size_override("font_size", font_size)
 
 
 func _build_settings() -> void:
