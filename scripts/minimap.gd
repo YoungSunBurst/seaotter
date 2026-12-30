@@ -1,6 +1,7 @@
 class_name Minimap
 extends Control
-## Equal Earth world map showing where the otter is. Press M, click or tap it to
+## Equal Earth world map showing where the otter is, drawn by a StartMap so it
+## shows the sea by depth and this month's sea ice. Press M, click or tap it to
 ## enlarge; enlarged, it can be zoomed and moved like the start map, and a click
 ## or tap beside it makes it small again.
 
@@ -12,9 +13,9 @@ extends Control
 @export var margin: float = 16.0
 @export var large: bool = false:
 	set(value):
-		if value and not large and _view:
-			_view.show_whole()
 		large = value
+		if _view:
+			_view.set_interactive(large)
 
 const PADDING := 10.0
 const HEADER := 62.0
@@ -23,9 +24,7 @@ const CURRENT_COLOR := Color(0.55, 0.86, 1.0)
 const CALM := 0.02
 ## Space between current arrows on the enlarged map (pixels).
 const ARROW_SPACING := 30.0
-const MARKER_COLOR := Color(1.0, 0.42, 0.28)
 
-var _t: float = 0.0
 var _map: Texture2D = WorldGeo.MAP_TEXTURE
 var _panel := StyleBoxFlat.new()
 ## The enlarged map, which can be zoomed and moved.
@@ -46,8 +45,9 @@ func _ready() -> void:
 	_panel.set_border_width_all(1)
 	_view = StartMap.new(otter)
 	_view.under = _draw_current_field
-	_view.hide()
+	_view.heading = true
 	add_child(_view)
+	_view.set_interactive(large)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -78,8 +78,7 @@ func _input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
-func _process(delta: float) -> void:
-	_t += delta
+func _process(_delta: float) -> void:
 	_layout()
 	queue_redraw()
 
@@ -93,7 +92,6 @@ func _layout() -> void:
 	map_w = minf(map_w, (view.y - 2.0 * margin - HEADER - 2.0 * PADDING) / aspect)
 	var panel_size := Vector2(map_w + 2.0 * PADDING, map_w * aspect + HEADER + 2.0 * PADDING)
 	size = panel_size
-	_view.visible = large
 	_view.position = Vector2(PADDING, PADDING + HEADER)
 	_view.size = panel_size - Vector2(2.0 * PADDING, 2.0 * PADDING + HEADER)
 	if large:
@@ -106,13 +104,6 @@ func _layout() -> void:
 
 func _draw() -> void:
 	draw_style_box(_panel, Rect2(Vector2.ZERO, size))
-	var map_rect := Rect2(
-		Vector2(PADDING, PADDING + HEADER),
-		Vector2(size.x - 2.0 * PADDING, size.y - 2.0 * PADDING - HEADER)
-	)
-	if not large:
-		draw_texture_rect(_map, map_rect, false)
-
 	var font := get_theme_default_font()
 	if otter == null:
 		return
@@ -130,22 +121,6 @@ func _draw() -> void:
 	draw_string(font, Vector2(PADDING, PADDING + 36.0), hint, HORIZONTAL_ALIGNMENT_RIGHT,
 		size.x - 2.0 * PADDING, 12, Color(0.6, 0.7, 0.8, 0.8))
 
-	if large:
-		return  # the enlarged map shows where the otter is itself
-	var uv := EqualEarth.to_uv(geo.x, geo.y)
-	var p := map_rect.position + uv * map_rect.size
-	var pulse := fmod(_t, 1.6) / 1.6
-	var ring := MARKER_COLOR
-	ring.a = 1.0 - pulse
-	draw_arc(p, 4.0 + pulse * 14.0, 0.0, TAU, 32, ring, 2.0, true)
-	# Arrow tip showing which way the head points.
-	var ahead := Vector2.UP.rotated(otter.get_heading())
-	var side := ahead.orthogonal()
-	draw_colored_polygon(
-		PackedVector2Array([p + ahead * 13.0, p + side * 5.0, p - side * 5.0]), Color(1, 1, 1)
-	)
-	draw_circle(p, 5.0, Color(1, 1, 1))
-	draw_circle(p, 3.6, MARKER_COLOR)
 
 
 func _draw_current_readout(font: Font, at: Vector2) -> void:
@@ -163,6 +138,8 @@ func _draw_current_readout(font: Font, at: Vector2) -> void:
 ## Arrows over the enlarged map, evenly spaced on screen however far it is
 ## zoomed: length and brightness follow the speed. Drawn on the map itself.
 func _draw_current_field() -> void:
+	if not large:
+		return
 	var view := _view.get_view()
 	var key := Vector4(_view.size.x, view.x, view.y, view.z)
 	if key != _field_key:

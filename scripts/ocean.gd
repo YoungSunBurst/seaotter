@@ -22,6 +22,20 @@ const WAKE_SPACING := 0.22
 	Vector4(0.9, -0.6, 0.04, 4.5),
 ]
 @export var follow_target: Node3D
+## The game's clock, for the month's sea temperature and ice.
+@export var day_sky: DaySky
+
+## Water colours (deep, shallow) for the sea where the otter is, as it looks:
+## open sea cold and warm, cold shallow water greener, warm shallows turquoise,
+## and greyer among sea ice. Mixed by SeaData's depth, temperature and ice.
+const OPEN_COLD: Array[Color] = [Color(0.018, 0.08, 0.11), Color(0.05, 0.27, 0.30)]
+const OPEN_WARM: Array[Color] = [Color(0.012, 0.07, 0.18), Color(0.03, 0.29, 0.46)]
+const SHELF_COLD: Array[Color] = [Color(0.02, 0.10, 0.10), Color(0.07, 0.32, 0.27)]
+const SHELF_WARM: Array[Color] = [Color(0.03, 0.28, 0.33), Color(0.12, 0.58, 0.57)]
+const ICY: Array[Color] = [Color(0.03, 0.07, 0.09), Color(0.10, 0.20, 0.24)]
+## Seconds between looks at the sea where the otter is, and to change colour.
+const LOOK_EVERY := 0.5
+const COLOUR_TIME := 2.0
 
 var time: float = 0.0
 ## Seconds the waves have been rolling. Players in the same sea share this
@@ -36,6 +50,10 @@ var _wake := PackedVector4Array()
 var _wake_next: int = 0
 ## Last point dropped by each swimmer, keyed by instance id.
 var _wake_last: Dictionary[int, Vector2] = {}
+var _look_in: float = 0.0
+## (deep, shallow) wanted and shown; shown follows wanted slowly.
+var _wanted: Array[Color] = []
+var _shown: Array[Color] = []
 
 
 func _ready() -> void:
@@ -92,6 +110,41 @@ func _process(delta: float) -> void:
 	if follow_target:
 		var p := follow_target.global_position
 		global_position = Vector3(snappedf(p.x, _grid_step), 0.0, snappedf(p.z, _grid_step))
+	_follow_colours(delta)
+
+
+## Colour the water like the real sea where the otter is.
+func _follow_colours(delta: float) -> void:
+	var otter := follow_target as SeaOtter
+	if otter == null:
+		return
+	_look_in -= delta
+	if _look_in <= 0.0:
+		_look_in = LOOK_EVERY
+		if day_sky:
+			SeaData.month = SeaData.month_of(day_sky.now())
+		var at := otter.get_lat_lon()
+		_wanted = water_colours(SeaData.depth_m(at.x, at.y), SeaData.surface(at.x, at.y))
+		if _shown.is_empty():
+			_shown = _wanted.duplicate()
+	var weight := 1.0 - exp(-delta / COLOUR_TIME)
+	for i in 2:
+		_shown[i] = _shown[i].lerp(_wanted[i], weight)
+	_material.set_shader_parameter("deep_color", _shown[0])
+	_material.set_shader_parameter("shallow_color", _shown[1])
+
+
+## (deep, shallow) water colours for a depth (m) and (temperature C, ice 0..1).
+static func water_colours(depth: float, surface: Vector2) -> Array[Color]:
+	var warm := smoothstep(6.0, 26.0, surface.x)
+	var shelf := 1.0 - smoothstep(12.0, 120.0, depth)
+	var ice := smoothstep(0.15, 0.8, surface.y)
+	var colours: Array[Color] = []
+	for i in 2:
+		var open := OPEN_COLD[i].lerp(OPEN_WARM[i], warm)
+		var shallow := SHELF_COLD[i].lerp(SHELF_WARM[i], warm)
+		colours.append(open.lerp(shallow, shelf).lerp(ICY[i], ice))
+	return colours
 
 
 ## Water surface height at world (x, z).

@@ -107,12 +107,13 @@ light_energy = 1.2
 shadow_enabled = true
 directional_shadow_max_distance = 40.0
 
-[node name="Ocean" type="MeshInstance3D" parent="." node_paths=PackedStringArray("follow_target")]
+[node name="Ocean" type="MeshInstance3D" parent="." node_paths=PackedStringArray("follow_target", "day_sky")]
 mesh = SubResource("OceanMesh")
 material_override = SubResource("OceanMat")
 extra_cull_margin = 4.0
 script = ExtResource("2_ocean")
 follow_target = NodePath("../SeaOtter")
+day_sky = NodePath("../DaySky")
 
 [node name="SeaOtter" parent="." node_paths=PackedStringArray("ocean") instance=ExtResource("4_otter")]
 ocean = NodePath("../Ocean")

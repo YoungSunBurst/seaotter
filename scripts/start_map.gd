@@ -15,6 +15,8 @@ const MARKER_COLOR := Color(1.0, 0.42, 0.28)
 var otter: SeaOtter
 ## Called while the map is drawn, before the marker, to draw more on it.
 var under: Callable
+## Show which way the otter faces on its marker.
+var heading: bool = false
 
 var _map := ColorRect.new()
 var _shader := ShaderMaterial.new()
@@ -27,6 +29,7 @@ var _moved: float = 0.0
 var _fingers: Dictionary[int, Vector2] = {}
 ## Two fingers have been down since the first touched; that is never a tap.
 var _pinched: bool = false
+var _buttons: VBoxContainer
 
 
 func _init(for_otter: SeaOtter) -> void:
@@ -38,13 +41,16 @@ func _ready() -> void:
 	_shader.shader = MAP_SHADER
 	_shader.set_shader_parameter("picture", WorldGeo.MAP_TEXTURE)
 	_shader.set_shader_parameter("elevation", Elevation.MAP_TEXTURE)
+	_shader.set_shader_parameter("depth_map", SeaData.DEPTH_TEXTURE)
+	_shader.set_shader_parameter("months", SeaData.MONTHS_TEXTURE)
 	_map.material = _shader
 	_map.show_behind_parent = true
 	_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_map.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_map)
 
-	var buttons := VBoxContainer.new()
+	_buttons = VBoxContainer.new()
+	var buttons := _buttons
 	buttons.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, roundi(8.0 * GameMenu.unit))
 	buttons.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	buttons.grow_vertical = Control.GROW_DIRECTION_BEGIN
@@ -59,7 +65,17 @@ func _process(delta: float) -> void:
 	_t += delta
 	_shader.set_shader_parameter("zoom", _zoom)
 	_shader.set_shader_parameter("centre", _centre)
+	_shader.set_shader_parameter("month", SeaData.month)
 	queue_redraw()
+
+
+## Whether it can be zoomed and moved, with its buttons; if not, the whole
+## world is shown and clicks go past it.
+func set_interactive(on: bool) -> void:
+	mouse_filter = Control.MOUSE_FILTER_STOP if on else Control.MOUSE_FILTER_IGNORE
+	_buttons.visible = on
+	if not on:
+		show_whole()
 
 
 ## Height of the whole map relative to its width.
@@ -192,5 +208,11 @@ func _draw() -> void:
 	var at := _to_screen(EqualEarth.to_uv(place.x, place.y))
 	var pulse := fmod(_t, 1.6) / 1.6
 	draw_arc(at, 5.0 + pulse * 15.0, 0.0, TAU, 32, Color(MARKER_COLOR, 1.0 - pulse), 2.0, true)
+	if heading:
+		var ahead := Vector2.UP.rotated(otter.get_heading())
+		var side := ahead.orthogonal()
+		draw_colored_polygon(
+			PackedVector2Array([at + ahead * 13.0, at + side * 5.0, at - side * 5.0]), Color.WHITE
+		)
 	draw_circle(at, 6.0, Color.WHITE, true, -1.0, true)
 	draw_circle(at, 4.3, MARKER_COLOR, true, -1.0, true)
