@@ -28,7 +28,7 @@ const OTTER_SHADER := preload("res://shaders/otter.gdshader")
 @export_range(0.0, 1.0) var coastal_spawn_chance: float = 0.4
 ## Metres travelled on Earth per metre swum, so coasts are minutes away
 ## instead of hours.
-@export var travel_scale: float = 250.0
+@export var travel_scale: float = 1000.0
 ## The otter cannot get closer to land than this (km); there is no beach yet.
 @export var shore_distance_km: float = 3.0
 

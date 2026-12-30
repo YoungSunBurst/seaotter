@@ -1,6 +1,8 @@
 class_name Minimap
 extends Control
-## Equal Earth world map showing where the otter is. Press M or tap it to enlarge.
+## Equal Earth world map showing where the otter is. Press M, click or tap it to
+## enlarge; enlarged, it can be zoomed and moved like the start map, and a click
+## or tap beside it makes it small again.
 
 @export var otter: SeaOtter
 @export var small_width: float = 360.0
@@ -8,20 +10,30 @@ extends Control
 ## Width next to the on-screen buttons, where space is short.
 @export var touch_width: float = 214.0
 @export var margin: float = 16.0
-@export var large: bool = false
+@export var large: bool = false:
+	set(value):
+		if value and not large and _view:
+			_view.show_whole()
+		large = value
 
 const PADDING := 10.0
 const HEADER := 62.0
 const CURRENT_COLOR := Color(0.55, 0.86, 1.0)
 ## Currents below this (m/s) are shown as calm.
 const CALM := 0.02
+## Space between current arrows on the enlarged map (pixels).
+const ARROW_SPACING := 30.0
 const MARKER_COLOR := Color(1.0, 0.42, 0.28)
 
 var _t: float = 0.0
 var _map: Texture2D = WorldGeo.MAP_TEXTURE
 var _panel := StyleBoxFlat.new()
-# Current arrows for the enlarged map, rebuilt only when its size changes.
-var _field_rect := Rect2()
+## The enlarged map, which can be zoomed and moved.
+var _view: StartMap
+## The frame large or small changed; a touch and the click made from it both come.
+var _toggled_frame := -1
+# Current arrows for the enlarged map, rebuilt only when what it shows changes.
+var _field_key := Vector4()
 var _field_lines := PackedVector2Array()
 var _field_colors := PackedColorArray()
 
@@ -32,6 +44,10 @@ func _ready() -> void:
 	_panel.set_corner_radius_all(10)
 	_panel.border_color = Color(0.55, 0.72, 0.85, 0.35)
 	_panel.set_border_width_all(1)
+	_view = StartMap.new(otter)
+	_view.under = _draw_current_field
+	_view.hide()
+	add_child(_view)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -42,13 +58,24 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	var at := Vector2.INF
 	var touch := event as InputEventScreenTouch
-	if touch == null or not touch.pressed or not TouchControls.active:
+	var click := event as InputEventMouseButton
+	if touch and touch.pressed:
+		at = touch.position
+	elif click and click.pressed and click.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
+		at = click.position
+	if at == Vector2.INF or not is_visible_in_tree():
 		return
-	# Enlarged, the map covers the buttons, so a tap anywhere closes it.
-	if large or get_rect().has_point(touch.position):
-		large = not large
-		get_viewport().set_input_as_handled()
+	var inside := get_global_rect().has_point(at)
+	# Small, a click on it enlarges it; enlarged, one beside it makes it small.
+	if inside == large or Engine.get_process_frames() == _toggled_frame:
+		return
+	if click and click.button_index != MOUSE_BUTTON_LEFT and not large:
+		return
+	large = not large
+	_toggled_frame = Engine.get_process_frames()
+	get_viewport().set_input_as_handled()
 
 
 func _process(delta: float) -> void:
@@ -66,6 +93,9 @@ func _layout() -> void:
 	map_w = minf(map_w, (view.y - 2.0 * margin - HEADER - 2.0 * PADDING) / aspect)
 	var panel_size := Vector2(map_w + 2.0 * PADDING, map_w * aspect + HEADER + 2.0 * PADDING)
 	size = panel_size
+	_view.visible = large
+	_view.position = Vector2(PADDING, PADDING + HEADER)
+	_view.size = panel_size - Vector2(2.0 * PADDING, 2.0 * PADDING + HEADER)
 	if large:
 		position = (view - panel_size) * 0.5
 	elif TouchControls.active:
@@ -80,9 +110,8 @@ func _draw() -> void:
 		Vector2(PADDING, PADDING + HEADER),
 		Vector2(size.x - 2.0 * PADDING, size.y - 2.0 * PADDING - HEADER)
 	)
-	draw_texture_rect(_map, map_rect, false)
-	if large:
-		_draw_current_field(map_rect)
+	if not large:
+		draw_texture_rect(_map, map_rect, false)
 
 	var font := get_theme_default_font()
 	if otter == null:
@@ -95,10 +124,14 @@ func _draw() -> void:
 		Color(0.75, 0.85, 0.95))
 	_draw_current_readout(font, Vector2(PADDING, PADDING + 54.0))
 	var key := tr("탭:") if TouchControls.active else tr("M: 지도")
-	var hint := "%s %s" % [key, tr("작게") if large else tr("크게")]
+	var hint := "%s %s" % [key, tr("크게")]
+	if large:
+		hint = tr("지도 밖을 누르면 작게") if TouchControls.active else tr("M 또는 지도 밖 클릭: 작게")
 	draw_string(font, Vector2(PADDING, PADDING + 36.0), hint, HORIZONTAL_ALIGNMENT_RIGHT,
 		size.x - 2.0 * PADDING, 12, Color(0.6, 0.7, 0.8, 0.8))
 
+	if large:
+		return  # the enlarged map shows where the otter is itself
 	var uv := EqualEarth.to_uv(geo.x, geo.y)
 	var p := map_rect.position + uv * map_rect.size
 	var pulse := fmod(_t, 1.6) / 1.6
@@ -127,37 +160,47 @@ func _draw_current_readout(font: Font, at: Vector2) -> void:
 	draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, CURRENT_COLOR)
 
 
-## Arrows over the enlarged map: length and brightness follow the speed.
-func _draw_current_field(map_rect: Rect2) -> void:
-	if map_rect != _field_rect:
-		_build_current_field(map_rect)
-	draw_multiline_colors(_field_lines, _field_colors, 1.2, true)
+## Arrows over the enlarged map, evenly spaced on screen however far it is
+## zoomed: length and brightness follow the speed. Drawn on the map itself.
+func _draw_current_field() -> void:
+	var view := _view.get_view()
+	var key := Vector4(_view.size.x, view.x, view.y, view.z)
+	if key != _field_key:
+		_field_key = key
+		_build_current_field()
+	_view.draw_multiline_colors(_field_lines, _field_colors, 1.2, true)
 
 
-func _build_current_field(map_rect: Rect2) -> void:
-	_field_rect = map_rect
+func _build_current_field() -> void:
 	_field_lines.clear()
 	_field_colors.clear()
-	for lat_i in range(-66, 73, 4):
-		var lat := float(lat_i)
-		for lon_i in range(-178, 180, 5):
-			var lon := float(lon_i)
-			var current := Currents.at(lat, lon)
-			var speed := current.length()
-			if speed < CALM or Elevation.value_at(lat, lon) > 0.0:
-				continue
-			# Project a short step so arrows follow the curved meridians.
-			var step := current / speed
-			var from := EqualEarth.to_uv(lat, lon)
-			var to := EqualEarth.to_uv(lat + step.y, lon + step.x / cos(deg_to_rad(lat)))
-			var dir := ((to - from) * map_rect.size).normalized()
-			_field_lines.append_array(
-				_arrow(map_rect.position + from * map_rect.size, dir * clampf(5.0 + speed * 18.0, 5.0, 16.0))
-			)
-			var color := CURRENT_COLOR
-			color.a = clampf(0.25 + speed * 1.6, 0.0, 0.95)
-			for i in 3:
-				_field_colors.append(color)
+	var area := _view.size
+	var y := ARROW_SPACING * 0.5
+	while y < area.y:
+		var x := ARROW_SPACING * 0.5
+		while x < area.x:
+			_add_current_arrow(Vector2(x, y))
+			x += ARROW_SPACING
+		y += ARROW_SPACING
+
+
+func _add_current_arrow(at: Vector2) -> void:
+	var place := EqualEarth.from_uv(_view.to_uv(at))
+	if place == Vector2.INF or absf(place.x) > 80.0:
+		return
+	var current := Currents.at(place.x, place.y)
+	var speed := current.length()
+	if speed < CALM or Elevation.value_at(place.x, place.y) > 0.0:
+		return
+	# Project a short step so arrows follow the curved meridians.
+	var step := current / speed * 0.1
+	var to := EqualEarth.to_uv(place.x + step.y, place.y + step.x / cos(deg_to_rad(place.x)))
+	var dir := (_view.to_screen(to) - at).normalized()
+	_field_lines.append_array(_arrow(at, dir * clampf(5.0 + speed * 18.0, 5.0, 16.0)))
+	var color := CURRENT_COLOR
+	color.a = clampf(0.25 + speed * 1.6, 0.0, 0.95)
+	for i in 3:
+		_field_colors.append(color)
 
 
 ## Line segments of an arrow centred on a point.

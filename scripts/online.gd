@@ -19,7 +19,7 @@ enum Status { OFF, CONNECTING, TOGETHER, RECONNECTING }
 const PUBLIC_SERVER := "wss://seaotter.dingchoworld.com/ws"
 const SETTINGS := "user://test_server.cfg"
 
-const VERSION := 5
+const VERSION := 6
 const REPORTS_PER_SECOND := 12.0
 const PING_EVERY := 2.0
 ## Quick pings at first, to get the clock right at once.

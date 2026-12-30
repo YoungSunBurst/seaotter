@@ -11,7 +11,7 @@ extends Node3D
 const NAME := "독도 앞바다"
 const LAT_LON := Vector2(37.2409, 131.8673)
 ## Where to begin for a good look at both islets.
-const START := Vector2(37.100, 131.840)
+const START := Vector2(36.748, 131.772)
 ## Waters that go by that name.
 const NEARBY_KM := 60.0
 

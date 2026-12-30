@@ -224,3 +224,5 @@ R 또는 이동: 미역 풀기,R or swim: unwrap,R o nadar: soltarse,R か移動
 미역,Kelp,Algas,海藻,海带
 풀기,Unwrap,Soltar,ほどく,解开
 지금은 서버 점검 중이에요,The server is under maintenance,El servidor está en mantenimiento,ただいまサーバーのメンテナンス中です,服务器正在维护
+지도 밖을 누르면 작게,Tap outside to shrink,Toca fuera para reducir,地図の外をタップで小さく,点地图外缩小
+M 또는 지도 밖 클릭: 작게,M or click outside: shrink,M o clic fuera: reducir,M か地図の外をクリック: 小さく,M 或点地图外：缩小

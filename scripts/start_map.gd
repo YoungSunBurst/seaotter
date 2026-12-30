@@ -1,7 +1,7 @@
 class_name StartMap
 extends Control
 ## World map to pick a place on: tap a spot, drag to move the map, pinch,
-## scroll or use the buttons to enlarge it.
+## scroll or use the buttons to enlarge it. The enlarged minimap uses it too.
 
 ## lat_lon is at sea. from_land: land was tapped, and this is the coast nearest to it.
 signal picked(lat_lon: Vector2, from_land: bool)
@@ -13,6 +13,8 @@ const TAP_SLACK := 9.0
 const MARKER_COLOR := Color(1.0, 0.42, 0.28)
 
 var otter: SeaOtter
+## Called while the map is drawn, before the marker, to draw more on it.
+var under: Callable
 
 var _map := ColorRect.new()
 var _shader := ShaderMaterial.new()
@@ -77,6 +79,13 @@ func _gui_input(event: InputEvent) -> void:
 		_on_finger_moved(event as InputEventScreenDrag)
 	elif event is InputEventMouseButton:
 		_on_button(event as InputEventMouseButton)
+	elif event is InputEventMagnifyGesture:
+		var magnify := event as InputEventMagnifyGesture
+		_zoom_by(magnify.factor, magnify.position)
+	elif event is InputEventPanGesture:
+		var pan := event as InputEventPanGesture
+		_centre += pan.delta * 6.0 / (size * _zoom)
+		_stay_on_map()
 	elif event is InputEventMouseMotion and _pressed and not _pinched:
 		var motion := event as InputEventMouseMotion
 		_moved += motion.relative.length()
@@ -143,6 +152,27 @@ func _to_uv(at: Vector2) -> Vector2:
 	return _centre + (at / size - Vector2(0.5, 0.5)) / _zoom
 
 
+## Show the whole world again.
+func show_whole() -> void:
+	_zoom = 1.0
+	_centre = Vector2(0.5, 0.5)
+
+
+## Where a point of the map (UV) is on this control.
+func to_screen(uv: Vector2) -> Vector2:
+	return _to_screen(uv)
+
+
+## The point of the map (UV) at a point of this control.
+func to_uv(at: Vector2) -> Vector2:
+	return _to_uv(at)
+
+
+## What is shown: how far enlarged, and the middle as map UV.
+func get_view() -> Vector3:
+	return Vector3(_zoom, _centre.x, _centre.y)
+
+
 func _pick(at: Vector2) -> void:
 	var place := EqualEarth.from_uv(_to_uv(at))
 	if place == Vector2.INF:
@@ -156,6 +186,8 @@ func _pick(at: Vector2) -> void:
 
 
 func _draw() -> void:
+	if under.is_valid():
+		under.call()
 	var place := otter.get_lat_lon()
 	var at := _to_screen(EqualEarth.to_uv(place.x, place.y))
 	var pulse := fmod(_t, 1.6) / 1.6
